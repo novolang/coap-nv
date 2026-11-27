@@ -75,7 +75,8 @@ impl CoapResources[] for Temp
     @no_alloc
     fn res_handle(self, i: Int, method: Int, var req: CoapMsg, h: CoapHeader,
                   var resp: CoapMsg, var b: CoapBuilder) -> Int
-        let _ = coapwire.start_payload(var resp, var b)
+        coapwire.start_payload(var resp, var b)
+        // The six bytes fit the response.
         let _ = coapwire.push_payload_str(var resp, var b, "22.3 C")
         coapwire.COAP_CONTENT
 
@@ -84,9 +85,9 @@ fn main() [io]
     // message ID 0x7D34.
     var req: coapwire.CoapMsg = Vec.new()
     var b = coapwire.builder()
-    let _ = coapwire.begin(var req, var b, coapwire.COAP_TYPE_CON, coapwire.COAP_GET,
-                           0x7D34, coapwire.token(0, 0))
-    let _ = coapwire.add_path(var req, var b, "temperature")
+    coapwire.begin(var req, var b, coapwire.COAP_TYPE_CON, coapwire.COAP_GET,
+                   0x7D34, coapwire.token(0, 0))
+    coapwire.add_path(var req, var b, "temperature")
 
     var resp: coapwire.CoapMsg = Vec.new()
     var seen = coapmsg.dedup()

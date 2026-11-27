@@ -5,6 +5,12 @@ All notable changes to coap-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.2.1
+
+### Changed
+
+- The README program calls `start_payload`, `begin` and `add_path` of `coapwire` without a binding.  The builder records a failure in `CoapBuilder.ok`, so a bare call loses nothing.  The `push_payload_str` call keeps `let _ =` and carries a comment that says the bytes fit the response.  No signature of the package changed.
+
 ## 0.2.0
 
 ### Changed
